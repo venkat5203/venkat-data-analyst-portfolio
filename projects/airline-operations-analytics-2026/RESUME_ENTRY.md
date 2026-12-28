@@ -7,3 +7,6 @@
 
 **Scope:** Published aggregate U.S. domestic reporting tables; 30 major airports in airport ranking views. Not an individual-flight census. Delay attribution is descriptive, not causal.
 **Project:** https://github.com/venkat5203/venkat-data-analyst-portfolio/tree/main/projects/airline-operations-analytics-2026
+**Portfolio:** https://venkat-data-analyst-portfolio.vercel.app/#projects
+**Resume:** https://venkat-data-analyst-portfolio.vercel.app/assets/Venkat_Nemani_Resume.pdf
+**GitHub profile:** https://github.com/venkat5203
