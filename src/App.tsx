@@ -5,6 +5,7 @@ import { syncTheme } from './lib/theme';
 import Nav from './components/Nav';
 import PullCord from './components/PullCord';
 import Hero from './components/Hero';
+import AirlineProjectPage from './components/AirlineProjectPage';
 
 const Below = lazy(() => import('./components/Below'));
 
@@ -23,6 +24,11 @@ export default function App() {
   }, []);
 
   useEffect(() => initSmoothScroll(), []);
+
+  const isAirlineProject = new URLSearchParams(window.location.search).get('view') === 'airline-project';
+  if (isAirlineProject) {
+    return <MotionConfig reducedMotion="user"><AirlineProjectPage /></MotionConfig>;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
