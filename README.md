@@ -1,37 +1,29 @@
-# Venkat Ramana Nemani — Data Analyst Portfolio
+# Venkat Ramana Nemani — Data Analyst
 
-Business and operations analytics portfolio focused on SQL, Python, Excel, Power BI, data quality and KPI reporting.
+A focused portfolio of work across data quality, operations analytics, SQL, Python, Excel and business intelligence.
 
-## Featured project
+## Featured case study
 
 ### Airline Operations & Service Quality Analytics — 2026
 
-A business-focused analysis of official U.S. Department of Transportation / Bureau of Transportation Statistics airline-performance data through October 2026.
+A practical analysis of official U.S. Department of Transportation / Bureau of Transportation Statistics airline-performance tables through October 2026.
 
-- National punctuality trend, marketed-carrier network scorecards and cancellation exposure.
-- Airport reliability rankings and carrier × airport comparisons.
-- National delay-minute attribution and evidence-based operational follow-up questions.
-- SQL (DuckDB), Python (Pandas), Excel, Power BI DAX and an interactive dashboard.
+The case study covers national punctuality, marketed-carrier network performance, airport reliability, cancellations and delay attribution. It includes source notes, findings, selected data extracts, reusable SQL, Power BI measures and a Streamlit dashboard.
 
-**[Open the project, findings, source data and SQL →](./projects/airline-operations-analytics-2026/README.md)**
+**[View the case study and project assets →](./projects/airline-operations-analytics-2026/README.md)**
 
-The published analysis uses aggregate BTS / DOT tables, not individual flight records. Reporting coverage and limitations are documented in the project.
+## Portfolio
 
-## Other projects
+- **Live portfolio:** https://venkat-data-analyst-portfolio.vercel.app
+- **GitHub:** https://github.com/venkat5203
+- **Résumé:** [Venkat_Nemani_Resume.pdf](./public/assets/Venkat_Nemani_Resume.pdf)
+- **LinkedIn:** https://linkedin.com/in/venkat-ramana-nemani
 
-- [Retail Sales & Inventory Data Quality Analytics](https://github.com/venkat5203/real-world-retail-data-quality-analytics)
-- [Online Shopping Session Recommender (OPeRA)](https://github.com/venkat5203/retailrocket-recommender)
-
-## Portfolio and resume
-
-- GitHub: https://github.com/venkat5203
-- Resume: [Venkat_Nemani_Resume.pdf](./public/assets/Venkat_Nemani_Resume.pdf)
-
-## Run the portfolio locally
+## Local development
 
 1. Install Node.js (LTS).
 2. Run `npm install`.
-3. Run `npm run dev` and open the local Vite URL.
-4. Run `npm run build` to create a production build.
+3. Run `npm run dev`.
+4. Run `npm run build` for a production build.
 
-Project-card content lives in `src/data/portfolio.ts`.
+The site uses a Hyderabad time-based day/night theme by default. The pull-cord switch applies a manual theme; choose **Use auto** in the navigation to return to the schedule.
