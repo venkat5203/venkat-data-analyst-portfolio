@@ -10,7 +10,8 @@ export const profile = {
     linkedin: 'https://linkedin.com/in/venkat-ramana-nemani',
     github: 'https://github.com/venkat5203',
     portfolio: 'https://venkat-data-analyst-portfolio.vercel.app',
-    project: 'https://github.com/venkat5203/venkat-data-analyst-portfolio/tree/main/projects/airline-operations-analytics-2026',
+    project: 'https://venkat-data-analyst-portfolio.vercel.app/?view=airline-project',
+    projectSource: 'https://github.com/venkat5203/venkat-data-analyst-portfolio/tree/main/projects/airline-operations-analytics-2026',
   },
   resume: '/assets/Venkat_Nemani_Resume.pdf',
   availability: 'Open to Data Analyst opportunities',
@@ -61,6 +62,7 @@ export const projects: Project[] = [
       { value: '44.99%', label: 'Late-aircraft delay-minute share' }
     ],
     github: 'https://github.com/venkat5203/venkat-data-analyst-portfolio/tree/main/projects/airline-operations-analytics-2026',
+    live: '/?view=airline-project',
     motif: 'flow'
   },
 ];
