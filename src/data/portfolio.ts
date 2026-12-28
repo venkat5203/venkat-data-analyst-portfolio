@@ -18,7 +18,7 @@ export const profile = {
 
 export const stats = [
   { value: 2.5, decimals: 1, suffix: '+', label: 'Years of professional experience' },
-  { value: 2, decimals: 0, suffix: '', label: 'Live portfolio applications' },
+  { value: 1, decimals: 0, suffix: '', label: 'Featured case study' },
 ];
 
 export const education = [
@@ -39,38 +39,8 @@ export type Metric = { value: string; label: string };
 export type Project = { id: string; index: string; title: string; year: string; kind: string; summary: string; stack: string[]; contribution: string[]; features: string[]; metrics: Metric[]; github?: string; live?: string; motif: 'scan' | 'flow' | 'tenants' };
 export const projects: Project[] = [
   {
-    id: 'real-retail-data-quality', index: '01', title: '2025–2026 Retail Sales & Inventory Data Quality Analytics', year: '2025–2026 observed data', kind: 'Data Analytics · Data Quality · Business Intelligence',
-    summary: 'Built a reproducible Python data-quality pipeline using Mendeley Data’s Retail Transactions and Stocks dataset. The verified sales observations run from 1 June 2025 to 24 April 2026 and cover 125,751 sales rows across 40 stores and 2,326 SKUs, alongside 284,755 inventory records. The pipeline checks missing values, duplicates, invalid dates, return activity and stock data.',
-    stack: ['Python', 'Pandas', 'SQL', 'SQLite', 'React', 'Vite', 'Recharts'],
-    contribution: [
-      'Retrieved and SHA-256 verified the sales and inventory source files, and measured the transaction and stock date ranges directly from their date fields.',
-      'Audited missing identifiers and values, duplicate rows, date validity, negative quantities and sales amounts, while retaining return activity for separate review.',
-      'Built SQL-ready SQLite tables and an interactive dashboard for monthly sales, store performance, product sales, channels, inventory snapshots and data-quality findings.'
-    ],
-    features: ['125,751 sales rows · 284,755 inventory rows', '40 stores · 2,326 SKUs', 'Observed dates: Jun 2025 – Apr 2026', 'Sales, returns, inventory and data-quality audit'],
-    metrics: [{ value: '125,751', label: 'Observed sales rows' }, { value: '284,755', label: 'Inventory rows' }, { value: '40', label: 'Retail stores' }, { value: '2,326', label: 'SKUs' }],
-    github: 'https://github.com/venkat5203/real-world-retail-data-quality-analytics',
-    live: 'https://real-retail-data-quality-analytics.vercel.app/',
-    motif: 'scan'
-  },
-  {
-    id: 'retailrocket-recommender', index: '02', title: '2025 Online Shopping Session Recommender (OPeRA)', year: '2025 observed data', kind: 'Recommendation Systems · Session Behaviour · Content Similarity',
-    summary: 'Built an interactive product recommendation demo using OPeRA, a real-user online-shopping behaviour dataset collected from 24 March to 8 May 2025. It contains 28,904 observed actions across 692 sessions, with 652 products carrying ASIN metadata. The app combines session co-visitation with TF-IDF/cosine product similarity and MMR diversity reranking.',
-    stack: ['Python', 'Pandas', 'PyArrow', 'scikit-learn', 'TF-IDF', 'Cosine Similarity', 'MMR'],
-    contribution: [
-      'Parsed action-level session data and product metadata from OPeRA Parquet files, preserving the actual 2025 timestamps and source attribution.',
-      'Built product-title TF-IDF representations, cosine-similarity recommendations, session co-visitation and MMR reranking for product and session exploration.',
-      'Added chronological session holdout checks and documented that the small number of eligible next-product targets is insufficient for reliable offline accuracy claims.'
-    ],
-    features: ['28,904 real shopping actions · 692 sessions', '652 products with ASIN metadata', 'Observed dates: Mar–May 2025', 'Session co-visitation · TF-IDF · cosine similarity · MMR'],
-    metrics: [{ value: '28,904', label: 'Observed shopping actions' }, { value: '692', label: 'Shopping sessions' }, { value: '652', label: 'Products with metadata' }, { value: '2025', label: 'Actual event year' }],
-    github: 'https://github.com/venkat5203/retailrocket-recommender',
-    live: 'https://retailrocket-recommender-retailrock.vercel.app/',
-    motif: 'tenants'
-  },
-  {
     id: 'airline-operations-service-quality-2026',
-    index: '03',
+    index: '01',
     title: 'Airline Operations & Service Quality Analytics — 2026',
     year: '2026 published data · through October',
     kind: 'Operations Analytics · Service Quality · Business Intelligence',
