@@ -18,15 +18,14 @@ export function getTheme(): Theme {
 }
 
 export function getThemeMode(): ThemeMode {
-  const dataMode = root().dataset.themeMode;
-  if (dataMode === 'light' || dataMode === 'dark' || dataMode === 'auto') return dataMode;
   try {
     const stored = localStorage.getItem(THEME_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
+    if (stored === 'light' || stored === 'dark' || stored === 'auto') return stored;
   } catch {
-    // Storage is optional; automatic mode remains available.
+    // Storage is optional; fall back to the first-paint attribute.
   }
-  return 'auto';
+  const dataMode = root().dataset.themeMode;
+  return dataMode === 'light' || dataMode === 'dark' ? dataMode : 'auto';
 }
 
 export function getAutomaticTheme(now = new Date()): Theme {
