@@ -1,0 +1,36 @@
+name: Publish updated résumé PDF
+
+on:
+  push:
+    paths:
+      - ".resume-staging/**"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-resume:
+    if: github.event.head_commit.message == 'Stage final resume data segment'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the portfolio repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Replace the hosted résumé assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .resume-staging/*.b64 | tr -d '\r\n' | base64 --decode > public/assets/Venkat_Nemani_Resume.pdf
+          cp public/assets/Venkat_Nemani_Resume.pdf dist/assets/Venkat_Nemani_Resume.pdf
+          test -s public/assets/Venkat_Nemani_Resume.pdf
+          test -s dist/assets/Venkat_Nemani_Resume.pdf
+          file public/assets/Venkat_Nemani_Resume.pdf
+          rm -rf .resume-staging
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/Venkat_Nemani_Resume.pdf dist/assets/Venkat_Nemani_Resume.pdf .resume-staging
+          git commit -m "Replace hosted résumé with updated Data and AI version"
+          git push origin HEAD:main
