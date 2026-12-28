@@ -1,29 +1,41 @@
 # Venkat Ramana Nemani — Data Analyst
 
-A focused portfolio of work across data quality, operations analytics, SQL, Python, Excel and business intelligence.
+Data analyst focused on operational analytics, data quality, SQL, Python, Excel and business intelligence.
 
-## Featured case study
+<p align="center">
+  <a href="https://venkat-data-analyst-portfolio.vercel.app">Portfolio</a> ·
+  <a href="https://github.com/venkat5203">GitHub Profile</a> ·
+  <a href="https://linkedin.com/in/venkat-ramana-nemani">LinkedIn</a> ·
+  <a href="https://venkat-data-analyst-portfolio.vercel.app/assets/Venkat_Nemani_Resume.pdf">Download Resume</a>
+</p>
+
+## Featured project
 
 ### Airline Operations & Service Quality Analytics — 2026
 
-A practical analysis of official U.S. Department of Transportation / Bureau of Transportation Statistics airline-performance tables through October 2026.
+Analyzed official U.S. Department of Transportation / Bureau of Transportation Statistics airline-performance tables through October 2026. The work compares national punctuality, marketed-carrier networks, airport reliability and delay attribution.
 
-The case study covers national punctuality, marketed-carrier network performance, airport reliability, cancellations and delay attribution. It includes source notes, findings, selected data extracts, reusable SQL, Power BI measures and a Streamlit dashboard.
+**Tools:** SQL, DuckDB, Python, Pandas, Excel, Power BI, DAX, Streamlit and Plotly.
 
-**[View the case study and project assets →](./projects/airline-operations-analytics-2026/README.md)**
+**Project assets:** source extracts, reusable SQL, analysis findings, dashboard overview, DAX measures and validation notes.
 
-## Portfolio
+[Open the complete case study →](./projects/airline-operations-analytics-2026/README.md)
 
-- **Live portfolio:** https://venkat-data-analyst-portfolio.vercel.app
-- **GitHub:** https://github.com/venkat5203
-- **Résumé:** [Venkat_Nemani_Resume.pdf](./public/assets/Venkat_Nemani_Resume.pdf)
-- **LinkedIn:** https://linkedin.com/in/venkat-ramana-nemani
+## Professional experience
 
-## Local development
+- **ARDEM Data Services Pvt. Ltd.** — Analyst, Data Operations & Reporting | Apr 2024–Present
+- **Amazon Development Centre India Pvt. Ltd.** — Associate, Data Annotation & Quality | Oct 2023–Jan 2024
 
-1. Install Node.js (LTS).
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Run `npm run build` for a production build.
+## Core toolkit
 
-The site uses a Hyderabad time-based day/night theme by default. The pull-cord switch applies a manual theme; choose **Use auto** in the navigation to return to the schedule.
+SQL · Python · Pandas · NumPy · Advanced Excel · VBA · Power BI · DAX · Power Query · Tableau · Data Cleaning · Data Validation · Reconciliation · KPI Reporting · Root-Cause Analysis
+
+## Education & certifications
+
+- B.Tech, Mechanical Engineering — MLR Institute of Technology and Management (JNTUH), 2016–2020
+- Data Analytics & Business Analytics — Naresh IT, 2025
+- Data Analytics and Visualization Job Simulation — Accenture North America / Forage, Aug 2023
+
+---
+
+I use data analysis to investigate operational performance, improve data reliability and turn reporting into clear business insight.
