@@ -1,0 +1,18 @@
+-- Published-summary DAX measures.
+On-Time Arrival % :=
+AVERAGE ( 'National Monthly'[on_time_arrival_pct] )
+
+Carrier On-Time Arrival % :=
+AVERAGE ( 'Carrier October'[on_time_arrival_pct] )
+
+Carrier Cancellation % :=
+AVERAGE ( 'Carrier October'[cancellation_rate_pct] )
+
+Late-Aircraft Attribution % :=
+AVERAGE ( 'Carrier October'[late_arriving_aircraft_delay_pct] )
+
+Airport On-Time Arrival % :=
+AVERAGE ( 'Airport YTD'[on_time_arrival_pct_2026] )
+
+Airport YoY Change (pp) :=
+AVERAGE ( 'Airport YTD'[change_pp_vs_2025] )
