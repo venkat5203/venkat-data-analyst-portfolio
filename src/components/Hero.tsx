@@ -1,205 +1,111 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useAnimationControls, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/portfolio';
-import { scrollToId } from '../lib/scroll';
-import Magnetic from './ui/Magnetic';
-import DotField from './fx/DotField';
-import { useTheme } from '../lib/theme';
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-const NAME = profile.fullName.toUpperCase();
-
-function RotatingRole({ start }: { start: boolean }) {
-  const [i, setI] = useState(0);
+function LocalTime() {
+  const [time, setTime] = useState('');
   useEffect(() => {
-    if (!start) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % profile.roles.length), 2600);
-    return () => window.clearInterval(id);
-  }, [start]);
+    const formatter = new Intl.DateTimeFormat('en-IN', {
+      timeZone: profile.timezone,
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h12',
+    });
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <span className="tabular-nums">{time} IST</span>;
+}
+
+function FeaturedPreview() {
   return (
-    <span className="relative inline-flex h-[1.3em] overflow-hidden align-bottom" aria-live="polite">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={profile.roles[i]}
-          className="inline-block whitespace-nowrap"
-          initial={{ y: '100%', opacity: 0 }}
-          animate={{ y: '0%', opacity: 1 }}
-          exit={{ y: '-100%', opacity: 0, transition: { duration: 0.3 } }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
-          {profile.roles[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
+    <aside className="rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-label="Featured airline operations analysis preview">
+      <div className="flex items-center justify-between gap-4">
+        <span className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">Featured analysis · 01</span>
+        <span className="rounded-full bg-bg px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-accent">2026</span>
+      </div>
+      <div className="mt-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-sm text-muted">U.S. airline on-time operations</p>
+          <p className="mt-2 text-[3.5rem] leading-none font-medium tracking-[-0.07em]">79.8<span className="text-[1.5rem] text-muted">%</span></p>
+          <p className="mt-2 text-xs text-muted">October 2026 · published BTS data</p>
+        </div>
+        <div className="pb-1 text-right">
+          <p className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">vs. September</p>
+          <p className="mt-1 text-lg font-medium text-accent">+3.2 pp</p>
+        </div>
+      </div>
+      <div className="mt-7 overflow-hidden rounded-xl border border-line bg-bg px-3 pt-4 pb-2">
+        <svg viewBox="0 0 420 112" className="h-auto w-full" role="img" aria-label="Monthly on-time arrival trend from January to October 2026">
+          <path d="M 6 82 H 414 M 6 48 H 414 M 6 14 H 414" stroke="var(--line)" strokeWidth="1" strokeDasharray="3 5" fill="none" />
+          <path d="M 8 65 L 52 48 L 96 78 L 140 44 L 184 55 L 228 80 L 272 102 L 316 86 L 360 59 L 410 36 L 410 108 L 8 108 Z" fill="var(--glow)" />
+          <path d="M 8 65 L 52 48 L 96 78 L 140 44 L 184 55 L 228 80 L 272 102 L 316 86 L 360 59 L 410 36" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="410" cy="36" r="4.5" fill="var(--accent)" />
+          <circle cx="410" cy="36" r="8" fill="none" stroke="var(--accent)" strokeOpacity=".24" />
+        </svg>
+        <div className="mt-1 flex justify-between px-1 font-mono text-[9px] tracking-[0.12em] text-faint">
+          <span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>OCT</span>
+        </div>
+      </div>
+      <div className="mt-5 grid grid-cols-2 divide-x divide-line border-t border-line pt-4">
+        <div className="pr-4">
+          <p className="text-xl font-medium tracking-[-0.04em]">16.18 pp</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">Punctuality gap across carrier networks</p>
+        </div>
+        <div className="pl-4">
+          <p className="text-xl font-medium tracking-[-0.04em]">44.99%</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">Delay minutes attributed to late aircraft</p>
+        </div>
+      </div>
+    </aside>
   );
 }
 
-function LocalTime() {
-  const [t, setT] = useState('');
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: profile.timezone });
-    const tick = () => setT(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 15000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span className="tabular-nums">{t} IST</span>;
-}
-
-export default function Hero({ ready }: { ready: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const nameX = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-18%']);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -90]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  // Pointer parallax.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const px = useSpring(mx, { stiffness: 60, damping: 18 });
-  const nameShiftX = useTransform(px, (v) => v * -1.2);
-
-
-
-  // Spin a full turn whenever the theme changes (skip the first render).
-  const theme = useTheme();
-  const spin = useAnimationControls();
-  const firstTheme = useRef(true);
-  useEffect(() => {
-    if (firstTheme.current) {
-      firstTheme.current = false;
-      return;
-    }
-    if (reduce) return;
-    spin.set({ rotateY: 0 });
-    void spin.start({ rotateY: 360, transition: { duration: 1.5, ease: [0.76, 0, 0.24, 1] } });
-  }, [theme, reduce, spin]);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== 'mouse') return;
-    mx.set((e.clientX / window.innerWidth - 0.5) * 18);
-    my.set((e.clientY / window.innerHeight - 0.5) * 12);
-  };
-
-  const show = ready ? 'show' : 'hidden';
-  const fadeIn = (delay: number) => ({
-    initial: 'hidden' as const,
-    animate: show,
-    variants: { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 1, delay, ease: EASE } } },
-  });
-
+export default function Hero() {
   return (
-    <section
-      id="home"
-      ref={ref}
-      onPointerMove={onMove}
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-4 pt-24 md:h-[100svh] md:min-h-[700px] md:px-8 md:pt-28"
-      aria-label="Introduction"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[20vh] right-[-10vw] -z-10 h-[140vh] w-[80vw] opacity-90"
-        style={{ background: 'radial-gradient(50% 50% at 70% 30%, var(--glow), transparent 70%)' }}
-      />
-      <DotField />
-
-      <div className="relative flex flex-1 flex-col justify-center pb-6 md:pb-20">
-        <motion.div style={{ y: textY, opacity: fade }} className="relative z-20 md:max-w-[52%]">
-          <motion.div
-            {...fadeIn(0.05)}
-            className="inline-flex w-fit items-center gap-3 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-[12px] text-muted backdrop-blur-sm"
-          >
-            <span className="text-fg">{profile.availability}</span>
+    <section id="home" className="relative px-4 pb-10 pt-28 sm:pt-32 md:px-8 md:pt-36" aria-label="Introduction">
+      <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.08fr_.82fr] lg:gap-20">
+        <div className="py-4">
+          <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-muted">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            <span>OPEN TO DATA ANALYST OPPORTUNITIES</span>
             <span className="hidden h-3 w-px bg-line sm:block" />
-            <span className="hidden sm:inline">{profile.location}</span>
-          </motion.div>
+            <span>{profile.location}</span>
+          </div>
 
-          <motion.p {...fadeIn(0.15)} className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="font-serif text-[clamp(1.9rem,3.4vw,3.2rem)] leading-none italic">Hello, I'm</span>
-            <span className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
-              <span className="text-faint">— </span>
-              <span className="text-fg">
-                <RotatingRole start={ready} />
-              </span>
-            </span>
-          </motion.p>
-        </motion.div>
+          <p className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">Venkat Ramana Nemani</p>
+          <h1 className="mt-5 max-w-[780px] text-[clamp(3.6rem,8vw,7.2rem)] leading-[0.92] font-medium tracking-[-0.075em]">
+            Data, made <span className="font-serif font-normal italic tracking-[-0.045em]">clear.</span>
+          </h1>
+          <p className="mt-7 max-w-[47ch] text-[clamp(1.05rem,1.45vw,1.2rem)] leading-[1.7] text-muted">
+            I work across <span className="text-fg">data quality, KPI reporting and operations analytics</span> — making complex information easier to understand and act on.
+          </p>
 
-        {/* The giant name. She stands in front of it (z-10 film vs z-0 name). */}
-        <motion.h1
-          style={{ x: nameX }}
-          className="relative z-0 -mx-1 mt-2 text-[6.7vw] md:text-[clamp(3rem,6.7vw,8rem)] leading-[0.9] font-semibold tracking-[-0.065em] whitespace-nowrap select-none md:-mx-2"
-          aria-label={`Hello, I'm ${profile.name}`}
-        >
-          <motion.span aria-hidden="true" className="inline-block" style={{ x: nameShiftX }}>
-            {NAME.split('').map((c, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-bottom">
-                <motion.span
-                  className="inline-block will-change-transform"
-                  // the letters fade as they pass behind her, so her silhouette always reads
-                  style={{ color: `color-mix(in oklab, var(--fg) ${Math.round(100 - (i / (NAME.length - 1)) * 82)}%, var(--name-fade))` }}
-                  initial={{ y: '105%', rotate: 6 }}
-                  animate={ready ? { y: '0%', rotate: 0 } : {}}
-                  transition={{ duration: 1.2, delay: 0.2 + i * 0.06, ease: EASE }}
-                >
-                  {c}
-                </motion.span>
-              </span>
-            ))}
-          </motion.span>
-        </motion.h1>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#projects" className="inline-flex items-center gap-3 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5">
+              View featured work <ArrowDownRight size={15}/>
+            </a>
+            <a href={profile.resume} download className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm transition-colors hover:border-accent">
+              Download résumé <ArrowUpRight size={14}/>
+            </a>
+          </div>
 
-        <motion.div style={{ y: textY, opacity: fade }} className="relative z-20 mt-8 md:mt-10 md:max-w-[46%] lg:max-w-[40%]">
-          <motion.p {...fadeIn(0.7)} className="max-w-[36ch] text-[clamp(1.05rem,1.5vw,1.35rem)] leading-[1.4] tracking-[-0.015em] text-muted">
-            A data analyst focused on <span className="text-fg">quality, reporting and operational insights</span> — turning data into clear, actionable decisions.
-          </motion.p>
+          <div className="mt-14 border-t border-line pt-5">
+            <p className="font-mono text-[9px] tracking-[0.18em] text-muted uppercase">Working toolkit</p>
+            <p className="mt-2 text-sm tracking-wide">SQL <span className="px-1 text-faint">/</span> Python <span className="px-1 text-faint">/</span> Excel <span className="px-1 text-faint">/</span> Power BI</p>
+          </div>
+        </div>
 
-          <motion.div {...fadeIn(0.9)} className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToId('projects');
-                }}
-                className="group inline-flex items-center gap-3 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg"
-              >
-                View selected work
-                <ArrowDownRight size={16} className="transition-transform duration-500 group-hover:rotate-[-45deg]" />
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a
-                href={profile.resume}
-                download
-                className="group inline-flex items-center gap-3 rounded-full border border-line bg-bg/70 px-6 py-3.5 text-sm font-medium backdrop-blur-sm transition-colors hover:border-fg"
-              >
-                Download résumé
-                <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </Magnetic>
-          </motion.div>
-        </motion.div>
-
+        <FeaturedPreview />
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ duration: 1, delay: 1.4 }}
-        className="relative z-30 -mx-4 flex items-end justify-between border-t border-line bg-bg/60 px-4 py-4 font-mono text-[11px] tracking-[0.2em] text-muted uppercase backdrop-blur-sm md:-mx-8 md:px-8"
-      >
-        <button type="button" onClick={() => scrollToId('about')} className="flex items-center gap-3 uppercase">
-          <span className="relative h-8 w-px overflow-hidden bg-line">
-            <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-fg" />
-          </span>
-          Scroll to explore
-        </button>
-        <span className="hidden sm:block">SQL · Python · Excel · Power BI</span>
-        <LocalTime />
-      </motion.div>
+      <div className="mx-auto mt-12 flex max-w-[1180px] flex-wrap items-center justify-between gap-3 border-t border-line pt-4 font-mono text-[9px] tracking-[0.16em] text-muted uppercase">
+        <span>Business analysis · Reporting · Data quality</span>
+        <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> Hyderabad local time <LocalTime /></span>
+      </div>
     </section>
   );
 }
