@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cat .resume-staging/*.b64 | tr -d '\r\n' | base64 --decode > public/assets/Venkat_Nemani_Resume.pdf
+          cat .resume-staging/*.b64 | tr -d '\r\n\t ' | base64 --decode > public/assets/Venkat_Nemani_Resume.pdf
           cp public/assets/Venkat_Nemani_Resume.pdf dist/assets/Venkat_Nemani_Resume.pdf
           test -s public/assets/Venkat_Nemani_Resume.pdf
           test -s dist/assets/Venkat_Nemani_Resume.pdf
