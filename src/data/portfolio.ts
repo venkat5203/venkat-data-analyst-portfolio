@@ -9,6 +9,8 @@ export const profile = {
   links: {
     linkedin: 'https://linkedin.com/in/venkat-ramana-nemani',
     github: 'https://github.com/venkat5203',
+    portfolio: 'https://venkat-data-analyst-portfolio.vercel.app',
+    project: 'https://github.com/venkat5203/venkat-data-analyst-portfolio/tree/main/projects/airline-operations-analytics-2026',
   },
   resume: '/assets/Venkat_Nemani_Resume.pdf',
   availability: 'Open to Data Analyst opportunities',
@@ -17,7 +19,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 2.5, decimals: 1, suffix: '+', label: 'Years of professional experience' },
+  { value: 2, decimals: 0, suffix: '+', label: 'Years of professional experience' },
   { value: 1, decimals: 0, suffix: '', label: 'Featured case study' },
 ];
 
@@ -64,8 +66,8 @@ export const projects: Project[] = [
 ];
 export type TimelineItem = { period: string; title: string; org: string; place?: string; kind: string; points: string[] };
 export const timeline: TimelineItem[] = [
-  { period: 'Apr 2024 — Nov 2026', title: 'Analyst – Data Operations & Reporting', org: 'Ardem Data Services Pvt. Ltd.', place: 'Hyderabad', kind: 'Work', points: ['Validated and analyzed 60+ records daily using Excel, business rules and structured investigation.', 'Monitored SLA, turnaround time, throughput, accuracy and exception metrics; reconciled results against business requirements.', 'Performed root-cause analysis across document workflows and prepared KPI reports and reconciliation frameworks for quality monitoring.'] },
-  { period: 'Oct 2023 — Jan 2024', title: 'GO-AI Associate – Data Annotation & Quality', org: 'Amazon Development Centre India Pvt. Ltd.', place: 'Hyderabad', kind: 'Work', points: ['Reviewed high-volume content data against quality rules and reported 95% accuracy against internal QA benchmarks.', 'Identified data discrepancies, edge cases and quality gaps; documented findings to support data consistency and reporting.', 'Worked to strict quality, security and turnaround-time requirements.'] },
+  { period: 'Apr 2024 — Present', title: 'Analyst – Data Operations & Reporting', org: 'ARDEM Data Services Pvt. Ltd.', place: 'Remote', kind: 'Work', points: ['Extract and analyze 1,800+ monthly supplier and contract records across 3 enterprise systems to identify operational trends, process gaps and data-quality risks.', 'Developed 15+ reusable SQL queries and reporting workflows for cross-system reconciliation, exception analysis and data preparation.', 'Validate 90+ records daily, maintaining 95% data accuracy and reducing recurring defects by 20% through business-rule checks and root-cause analysis.', 'Develop and maintain 5+ Power BI and Excel dashboards tracking accuracy, turnaround time, exceptions and processing volumes.', 'Automated recurring validation and reporting with SQL, Excel VBA and advanced formulas, reducing manual effort by 25% and saving 20+ hours monthly.', 'Investigated historical trends and bottlenecks using SQL, Python and Excel, contributing to a 15% improvement in operational turnaround time.', 'Collaborate with 3 cross-functional teams to define reporting requirements and prioritize corrective actions.'] },
+  { period: 'Oct 2023 — Jan 2024', title: 'Associate – Data Annotation & Quality', org: 'Amazon Development Centre India Pvt. Ltd.', place: 'Remote', kind: 'Work', points: ['Annotated, classified and validated high-volume content datasets, maintaining 95% accuracy and documenting errors, edge cases and recurring quality defects.', 'Analyzed operational quality metrics in Excel, investigated discrepancies and documented findings to support corrective actions and dataset reliability.', 'Maintained data integrity, confidentiality and documentation accuracy while meeting quality, productivity and turnaround requirements.'] },
   { period: '2016–2020', title: 'Bachelor of Engineering, Mechanical Engineering', org: 'MLR Institute of Technology and Management', place: 'Hyderabad', kind: 'Education', points: ['Bachelor of Engineering in Mechanical Engineering.'] },
 ];
 export type Recognition = { title: string; org: string; detail: string; kind: string; link?: string };
