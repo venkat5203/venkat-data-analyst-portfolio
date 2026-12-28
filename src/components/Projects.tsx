@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Github, X } from 'lucide-react';
-import { projects } from '../data/portfolio';
+import { profile, projects } from '../data/portfolio';
 import { lockScroll } from '../lib/scroll';
 import SectionLabel from './ui/SectionLabel';
 
@@ -111,8 +111,8 @@ function CaseStudy({ onClose }: { onClose: () => void }) {
           <p className="font-mono text-[9px] tracking-[0.16em] text-muted uppercase">Scope note</p>
           <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-muted">This case study uses published aggregate BTS / U.S. DOT tables for reportable U.S. domestic operations through October 2026. Delay attribution is descriptive, not proof of causation. The repository documents source coverage and limitations.</p>
         </div>
-        <a href={project.github} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg">
-          <Github size={15}/> Open project on GitHub <ArrowUpRight size={14}/>
+        <a href={profile.links.github} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg">
+          <Github size={15}/> View GitHub profile <ArrowUpRight size={14}/>
         </a>
       </motion.div>
     </motion.div>
@@ -141,11 +141,14 @@ export default function Projects() {
               {project.stack.map((tool) => <span key={tool} className="rounded-full border border-line px-3 py-1.5 text-[10px] text-muted">{tool}</span>)}
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 border-b border-accent pb-1 text-sm font-medium transition-colors hover:text-accent">
-                Read the case study <ArrowUpRight size={14}/>
+              <a href="/?view=airline-project" className="inline-flex items-center gap-2 border-b border-accent pb-1 text-sm font-medium transition-colors hover:text-accent">
+                View project visuals <ArrowUpRight size={14}/>
+              </a>
+              <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
+                Read project notes
               </button>
-              <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
-                <Github size={14}/> GitHub source
+              <a href={profile.links.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
+                <Github size={14}/> GitHub profile
               </a>
             </div>
           </div>
