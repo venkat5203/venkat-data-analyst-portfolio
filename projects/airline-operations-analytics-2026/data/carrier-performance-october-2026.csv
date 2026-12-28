@@ -1,0 +1,9 @@
+report_month,carrier_network,on_time_arrival_pct,cancellation_rate_pct,late_arriving_aircraft_delay_pct,scheduled_operations
+2026-10,Delta Air Lines Network,86.36,0.21,3.46,144313
+2026-10,United Airlines Network,83.38,0.19,4.77,138363
+2026-10,JetBlue Airways,81.33,0.65,5.95,20962
+2026-10,Alaska Airlines Network,79.66,1.12,6.99,44187
+2026-10,American Airlines Network,78.87,0.68,9.82,184717
+2026-10,Frontier Airlines,76.91,0.54,10.81,18676
+2026-10,Allegiant Air,76.19,1.19,9.35,11140
+2026-10,Southwest Airlines,70.18,0.54,15.01,124592
