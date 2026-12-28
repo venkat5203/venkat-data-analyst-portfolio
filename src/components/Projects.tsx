@@ -296,7 +296,7 @@ export default function Projects() {
             <SplitText text="and shipped." delay={0.12} className="block font-serif font-normal tracking-[-0.03em] italic" />
           </h2>
         </div>
-        <p className="max-w-[34ch] text-sm text-muted md:text-right">Two selected projects. Open either card for the full case study.</p>
+        <p className="max-w-[34ch] text-sm text-muted md:text-right">Three selected projects. Open any card for the full case study.</p>
       </div>
 
       <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-2">
