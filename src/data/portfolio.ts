@@ -68,6 +68,29 @@ export const projects: Project[] = [
     live: 'https://retailrocket-recommender-retailrock.vercel.app/',
     motif: 'tenants'
   },
+  {
+    id: 'airline-operations-service-quality-2026',
+    index: '03',
+    title: 'Airline Operations & Service Quality Analytics — 2026',
+    year: '2026 published data · through October',
+    kind: 'Operations Analytics · Service Quality · Business Intelligence',
+    summary: 'Analyzed official U.S. DOT / BTS airline-performance tables to compare national punctuality, marketed-carrier networks, airport reliability, cancellation exposure and delay attribution. The project uses published aggregate tables through October 2026 and distinguishes marketing-carrier network results from operating-carrier results.',
+    stack: ['SQL', 'DuckDB', 'Python', 'Pandas', 'Excel', 'Power BI', 'DAX', 'Streamlit', 'Plotly'],
+    contribution: [
+      'Extracted and validated monthly national, marketing-carrier, carrier-by-major-airport, airport-ranking and delay-cause tables from official BTS / U.S. DOT publications.',
+      'Prepared reusable DuckDB analytical views, Python validation checks, Power BI KPI measures and an Excel executive analysis workbook.',
+      'Translated the observed performance gaps into operational follow-up questions while documenting scope, denominators, missing combinations and the limits of aggregate reporting.'
+    ],
+    features: ['10 national monthly observations · Jan–Oct 2026', '8 October marketing-carrier networks · 30 major airports', '79.8% national on-time share · Oct 2026', '17 automated tests passed'],
+    metrics: [
+      { value: '79.8%', label: 'October on-time share' },
+      { value: '16.18 pp', label: 'Carrier network spread' },
+      { value: '30', label: 'Major airports' },
+      { value: '44.99%', label: 'Late-aircraft delay-minute share' }
+    ],
+    github: 'https://github.com/venkat5203/venkat-data-analyst-portfolio/tree/main/projects/airline-operations-analytics-2026',
+    motif: 'flow'
+  },
 ];
 export type TimelineItem = { period: string; title: string; org: string; place?: string; kind: string; points: string[] };
 export const timeline: TimelineItem[] = [
