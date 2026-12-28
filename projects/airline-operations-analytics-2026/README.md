@@ -1,5 +1,7 @@
 # Airline Operations & Service Quality Analytics — 2026
 
+**[Open the visual case study](https://venkat-data-analyst-portfolio.vercel.app/?view=airline-project)** · [GitHub profile](https://github.com/venkat5203) · [Portfolio](https://venkat-data-analyst-portfolio.vercel.app)
+
 **Data Analyst case study | U.S. DOT / Bureau of Transportation Statistics | Reporting through October 2026**
 
 ## Business problem
