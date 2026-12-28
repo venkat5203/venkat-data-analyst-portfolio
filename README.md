@@ -12,7 +12,7 @@ I turn operational data into clear reporting, measurable quality signals and dec
 
 ---
 
-## Featured work
+> **GitHub profile design draft:** [Open the Data + AI profile README](./profile/README.md) · [View its custom SVG banner](./profile-assets/venkat-data-ai-banner.svg)\n\n## Featured work
 
 ### 01 / Airline Operations & Service Quality Analytics — 2026
 
